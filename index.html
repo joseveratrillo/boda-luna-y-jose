@@ -262,11 +262,11 @@
         }
 
         .section-title::after {
-            content: '🫒';
+            content: '🌿';
             display: block;
             font-size: 1.1rem;
             margin-top: 5px;
-            opacity: 0.8;
+            opacity: 0.85;
         }
 
         .intro {
@@ -280,25 +280,25 @@
             padding: 0 10px;
         }
 
-        /* Fotos intercaladas de los novios: centradas y completas sin recortes */
-        .couple-photo-banner {
+        /* Fotos intercaladas de los novios: completas, centradas y sin recortes */
+        .couple-photo-wrap {
+            width: 100%;
+            max-width: 540px;
             margin: 0 auto 60px auto;
-            max-width: 640px;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 10px 28px rgba(59, 72, 60, 0.12);
-            border: 4px solid var(--white);
+            padding: 10px;
             background-color: var(--white);
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(59, 72, 60, 0.12);
+            border: 1px solid rgba(85, 107, 47, 0.14);
+            box-sizing: border-box;
         }
 
-        .couple-photo-banner img {
+        .couple-photo-wrap img {
             display: block;
             width: 100%;
+            max-width: 100%;
             height: auto;
-            object-fit: contain;
+            border-radius: 8px;
         }
 
         .event-card {
@@ -443,6 +443,9 @@
             .section-title {
                 font-size: 2.2rem;
             }
+            .couple-photo-wrap {
+                max-width: 100%;
+            }
         }
     </style>
 </head>
@@ -460,6 +463,7 @@
             <div class="nav-links" id="navLinks">
                 <a href="#inicio" class="nav-item">Inicio</a>
                 <a href="#el-dia" class="nav-item">El Gran Día</a>
+                <a href="#asistencia" class="nav-item">Confirmación</a>
                 <a href="#preboda" class="nav-item">Preboda</a>
                 <a href="#nuestra-historia" class="nav-item">Nuestra Historia</a>
                 
@@ -473,8 +477,6 @@
                     <a href="https://www.civitatis.com/es/ubeda/free-tour-ubeda/?aid=100&cmp=es_ES_Nonbrand&cmpint=_FreeTours_DestinosSecundarios_Espana_DSA" target="_blank">🏛️ Qué hacer en Úbeda (y Baeza)</a>
                     <a href="https://www.google.es/maps/place/Sal%C3%B3n+de+Belleza+Puri/@38.011499,-3.369757,219m/data=!3m1!1e3!4m11!1m3!2m2!1speluqueria!6e1!3m6!1s0xd6ef4776b2ca84b:0xf36789461646cc2b!8m2!3d38.0113275!4d-3.367972!15sCgpwZWx1cXVlcmlhWgwiCnBlbHVxdWVyaWGSAQxiZWF1dHlfc2Fsb26aASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVTjZjR0ZQWWtsbkVBReABAPoBBAgtEEo!16s%2Fg%2F11cjhk16y4?hl=es&entry=ttu&g_ep=EgoyMDI2MTAxOC4wIKXMDSoASAFQAw%3D%3D" target="_blank">✂️ Peluquerías</a>
                 </div>
-
-                <a href="#asistencia" class="nav-item" style="margin-top: 10px;">Confirmación</a>
             </div>
         </div>
     </nav>
@@ -483,7 +485,7 @@
     <!-- PORTADA (FONDO: olivos.png) -->
     <header id="inicio">
         <h1>Luna & Jose</h1>
-        <div class="olive-icon">🌿 🫒 🌿</div>
+        <div class="olive-icon">🌿 🌿 🌿</div>
         <p>8 de Mayo de 2027 — Nos Casamos</p>
     </header>
 
@@ -493,9 +495,9 @@
             "Hay historias que no se explican con mapas, sino con latidos. Entre olivares, viajes y recuerdos compartidos, hemos construido nuestro camino. Hoy queremos celebrar con vosotros el inicio de nuestra mayor aventura."
         </div>
 
-        <!-- FOTO NOVIOS 1 -->
-        <div class="couple-photo-banner">
-            <img src="novios1.png" alt="Luna y Jose">
+        <!-- PRIMERA FOTO DE NOVIOS (novios2.png) -->
+        <div class="couple-photo-wrap">
+            <img src="novios2.png" alt="Luna y Jose">
         </div>
 
         <!-- SECCIÓN 1: EL GRAN DÍA -->
@@ -509,7 +511,16 @@
             </div>
         </section>
 
-        <!-- SECCIÓN 2: PREBODA -->
+        <!-- SECCIÓN 2: CONFIRMACIÓN DE ASISTENCIA (JUSTO DETRÁS DE EL GRAN DÍA) -->
+        <section id="asistencia">
+            <h2 class="section-title">Confirmación de Asistencia</h2>
+            <div class="event-card" style="background-color: var(--olive-bg);">
+                <p>Por favor, confirmad la asistencia de vuestro núcleo familiar pulsando en el botón:</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfdq2j3H0-5SWvPEebyau5vx_NUeKFFd1zzPN8DQ8CCIpb6nQ/viewform?usp=sharing" target="_blank" class="btn btn-gold">Confirmar Asistencia Aquí</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: PREBODA -->
         <section id="preboda">
             <h2 class="section-title">Preboda</h2>
             <div class="event-card" style="background-color: var(--olive-bg);">
@@ -520,12 +531,12 @@
             </div>
         </section>
 
-        <!-- FOTO NOVIOS 2 -->
-        <div class="couple-photo-banner">
-            <img src="novios2.png" alt="Luna y Jose juntos">
+        <!-- SEGUNDA FOTO DE NOVIOS (novios1.png) -->
+        <div class="couple-photo-wrap">
+            <img src="novios1.png" alt="Luna y Jose juntos">
         </div>
 
-        <!-- SECCIÓN 3: NUESTRA HISTORIA -->
+        <!-- SECCIÓN 4: NUESTRA HISTORIA -->
         <section id="nuestra-historia">
             <h2 class="section-title">Nuestra Historia en Destinos</h2>
             <div class="cities-grid">
@@ -552,12 +563,12 @@
             </div>
         </section>
 
-        <!-- FOTO NOVIOS 3 -->
-        <div class="couple-photo-banner">
+        <!-- TERCERA FOTO DE NOVIOS (novios3.png) -->
+        <div class="couple-photo-wrap">
             <img src="novios3.png" alt="Luna y Jose - Nuestra aventura">
         </div>
 
-        <!-- SECCIÓN 4: LUGARES DE INTERÉS EN LA WEB -->
+        <!-- SECCIÓN 5: LUGARES DE INTERÉS EN LA WEB -->
         <section id="interes">
             <h2 class="section-title">Lugares de Interés</h2>
             <p style="text-align: center; margin-bottom: 30px; color: #666;">Os dejamos algunas recomendaciones para que disfrutéis al máximo de vuestra estancia en Úbeda y sus alrededores:</p>
@@ -592,20 +603,11 @@
                 </div>
             </div>
         </section>
-
-        <!-- SECCIÓN 5: CONFIRMACIÓN DE ASISTENCIA -->
-        <section id="asistencia">
-            <h2 class="section-title">Confirmación de Asistencia</h2>
-            <div class="event-card" style="background-color: var(--olive-bg);">
-                <p>Por favor, confirmad la asistencia de vuestro núcleo familiar pulsando en el botón:</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfdq2j3H0-5SWvPEebyau5vx_NUeKFFd1zzPN8DQ8CCIpb6nQ/viewform?usp=sharing" target="_blank" class="btn btn-gold">Confirmar Asistencia Aquí</a>
-            </div>
-        </section>
     </div>
 
     <footer>
         <p>Luna & Jose • 08.05.2027</p>
-        <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 10px;">Celebrando el amor entre olivos</p>
+        <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 10px;">Celebrando el amor entre olivos 🌿</p>
     </footer>
 
     <!-- SCRIPT DE INTERACTIVIDAD -->
