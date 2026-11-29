@@ -265,7 +265,7 @@
 
         .intro {
             text-align: center;
-            font-size: 1.35rem;
+            font-size: 1.65rem;
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
             color: var(--olive-dark);
@@ -315,6 +315,74 @@
             margin-top: 0;
         }
 
+        /* --- MAPA / ITINERARIO ILUSTRADO A MANO --- */
+        .handdrawn-map {
+            max-width: 620px;
+            margin: 30px auto 35px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .map-stop {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 460px;
+            background-color: var(--olive-bg);
+            padding: 16px 22px;
+            border-radius: 18px 24px 16px 22px;
+            border: 2px dashed rgba(85, 107, 47, 0.45);
+            box-sizing: border-box;
+            text-align: left;
+            transition: transform 0.25s ease;
+        }
+
+        .map-stop:hover {
+            transform: scale(1.02);
+        }
+
+        .map-stop:nth-child(odd) {
+            align-self: flex-start;
+        }
+
+        .map-stop:nth-child(even) {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        .sketch-icon {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            color: var(--olive-primary);
+        }
+
+        .stop-info .stop-time {
+            display: inline-block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--olive-primary);
+            line-height: 1.2;
+        }
+
+        .stop-info .stop-title {
+            margin: 4px 0 0 0;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--olive-dark);
+        }
+
+        .map-arrow {
+            width: 90px;
+            height: 46px;
+            color: var(--olive-primary);
+            margin: 2px 0;
+        }
+
         .btn {
             display: inline-block;
             background-color: var(--olive-primary);
@@ -324,7 +392,7 @@
             text-decoration: none;
             font-weight: 500;
             font-size: 0.95rem;
-            margin-top: 20px;
+            margin-top: 15px;
             letter-spacing: 1px;
             transition: all 0.3s ease;
             box-shadow: 0 4px 12px rgba(85, 107, 47, 0.2);
@@ -343,48 +411,6 @@
 
         .btn-gold:hover {
             background-color: #a8831f;
-        }
-
-        /* Tarjetas de Historia / Destinos */
-        .cities-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
-            margin-bottom: 60px;
-        }
-
-        .city-box {
-            background: var(--white);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 18px rgba(0,0,0,0.04);
-            border: 1px solid rgba(85, 107, 47, 0.1);
-            text-align: center;
-            padding-bottom: 20px;
-            transition: transform 0.3s ease;
-        }
-
-        .city-box:hover {
-            transform: translateY(-5px);
-        }
-
-        .city-box img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            display: block;
-        }
-
-        .city-box h4 {
-            margin: 18px 0 8px 0;
-            font-size: 1.4rem;
-            color: var(--olive-primary);
-        }
-
-        .city-box p {
-            font-size: 0.88rem;
-            padding: 0 18px;
-            color: #555;
         }
 
         /* Grid de Lugares de Interés */
@@ -444,6 +470,14 @@
                 max-width: 100%;
                 padding: 8px;
             }
+            .map-stop,
+            .map-stop:nth-child(odd),
+            .map-stop:nth-child(even) {
+                align-self: center;
+                flex-direction: row;
+                text-align: left;
+                max-width: 100%;
+            }
         }
     </style>
 </head>
@@ -463,7 +497,6 @@
                 <a href="#el-dia" class="nav-item">El Gran Día</a>
                 <a href="#asistencia" class="nav-item">Confirmación</a>
                 <a href="#preboda" class="nav-item">Preboda</a>
-                <a href="#nuestra-historia" class="nav-item">Nuestra Historia</a>
                 
                 <!-- DESPLEGABLE LUGARES DE INTERÉS -->
                 <button class="dropdown-btn" id="dropdownBtn">
@@ -490,7 +523,7 @@
     <div class="container">
         <!-- INTRODUCCIÓN -->
         <div class="intro">
-            "Hay historias que no se explican con mapas, sino con latidos. Entre olivares, viajes y recuerdos compartidos, hemos construido nuestro camino. Hoy queremos celebrar con vosotros el inicio de nuestra mayor aventura."
+            "Acompáñanos en el viaje de nuestra vida"
         </div>
 
         <!-- PRIMERA FOTO DE NOVIOS (novios2.png) -->
@@ -498,13 +531,107 @@
             <img src="novios2.png" alt="Luna y Jose">
         </div>
 
-        <!-- SECCIÓN 1: EL GRAN DÍA -->
+        <!-- SECCIÓN 1: EL GRAN DÍA (MAPA DE ITINERARIO ILUSTRADO) -->
         <section id="el-dia">
             <h2 class="section-title">El Gran Día</h2>
             <div class="event-card">
                 <h3>Ermita Madre de Dios del Campo</h3>
-                <p><strong>Ceremonia Civil y Banquete a mediodía</strong></p>
-                <p>Os esperamos para compartir un día inolvidable entre olivos, alegría y las personas que más queremos.</p>
+                <p style="margin-bottom: 10px;">Os esperamos para compartir un día inolvidable entre olivos, alegría y las personas que más queremos.</p>
+
+                <div class="handdrawn-map">
+                    <!-- PARADA 1: 12:30h Autobús -->
+                    <div class="map-stop">
+                        <svg class="sketch-icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Boceto de autobús estilo rotulador -->
+                            <path d="M12 24 C12 18, 66 17, 68 23 L70 50 C70 53, 66 55, 62 55 L15 55 C11 55, 10 52, 11 48 Z" />
+                            <path d="M11 38 L69 37" />
+                            <rect x="17" y="23" width="11" height="10" rx="2" />
+                            <rect x="33" y="23" width="12" height="10" rx="2" />
+                            <rect x="50" y="23" width="12" height="10" rx="2" />
+                            <circle cx="23" cy="56" r="5.5" fill="#f4f6f3" />
+                            <circle cx="57" cy="56" r="5.5" fill="#f4f6f3" />
+                            <path d="M65 44 L70 44" />
+                        </svg>
+                        <div class="stop-info">
+                            <span class="stop-time">12:30 h</span>
+                            <p class="stop-title">Recogida del autobús</p>
+                        </div>
+                    </div>
+
+                    <!-- FLECHA 1 (Izquierda a Derecha) -->
+                    <svg class="map-arrow" viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 6 C35 28, 65 22, 76 42" stroke-dasharray="5 4" />
+                        <path d="M67 39 L77 43 L79 32" />
+                    </svg>
+
+                    <!-- PARADA 2: 13:00h Ceremonia -->
+                    <div class="map-stop">
+                        <svg class="sketch-icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Boceto de Ermita y campanario estilo rotulador -->
+                            <path d="M40 10 L40 20 M35 14 L45 14" />
+                            <path d="M28 28 L40 19 L52 28" />
+                            <path d="M31 27 L31 38 M49 27 L49 38" />
+                            <path d="M16 44 L40 32 L64 44" />
+                            <path d="M20 42 L20 66 L60 66 L60 42" />
+                            <path d="M34 66 L34 52 C34 48, 46 48, 46 52 L46 66" />
+                            <circle cx="40" cy="28" r="2.2" />
+                        </svg>
+                        <div class="stop-info">
+                            <span class="stop-time">13:00 h</span>
+                            <p class="stop-title">Ceremonia en Ermita Madre de Dios</p>
+                        </div>
+                    </div>
+
+                    <!-- FLECHA 2 (Derecha a Izquierda) -->
+                    <svg class="map-arrow" viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M78 6 C65 28, 35 22, 24 42" stroke-dasharray="5 4" />
+                        <path d="M21 32 L23 43 L33 39" />
+                    </svg>
+
+                    <!-- PARADA 3: 14:00h Comida -->
+                    <div class="map-stop">
+                        <svg class="sketch-icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Boceto de copas brindando y ramita de olivo -->
+                            <path d="M21 22 L33 20 L31 36 C30 41, 23 41, 22 36 Z" />
+                            <path d="M26 40 L26 58 M19 59 L33 58" />
+                            <path d="M47 20 L59 22 L58 36 C57 41, 50 41, 49 36 Z" />
+                            <path d="M54 40 L54 58 M47 58 L61 59" />
+                            <!-- Destellos de brindis -->
+                            <path d="M39 14 L40 19 M34 17 L37 20 M45 17 L42 20" />
+                            <path d="M22 29 L31 28 M49 28 L58 29" />
+                        </svg>
+                        <div class="stop-info">
+                            <span class="stop-time">14:00 h</span>
+                            <p class="stop-title">Comida y celebración</p>
+                        </div>
+                    </div>
+
+                    <!-- FLECHA 3 (Izquierda a Derecha) -->
+                    <svg class="map-arrow" viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 6 C35 28, 65 22, 76 42" stroke-dasharray="5 4" />
+                        <path d="M67 39 L77 43 L79 32" />
+                    </svg>
+
+                    <!-- PARADA 4: 18:00h Fiesta -->
+                    <div class="map-stop">
+                        <svg class="sketch-icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Boceto de notas musicales y baile estilo rotulador -->
+                            <circle cx="24" cy="54" r="6" />
+                            <path d="M30 54 L30 24 L54 18 L54 48" />
+                            <circle cx="48" cy="48" r="6" />
+                            <path d="M30 31 L54 25" />
+                            <!-- Estrellitas festivas -->
+                            <path d="M16 22 L20 22 M18 20 L18 24" />
+                            <path d="M62 30 L66 30 M64 28 L64 32" />
+                            <path d="M60 56 C63 54, 66 56, 68 53" />
+                        </svg>
+                        <div class="stop-info">
+                            <span class="stop-time">18:00 h</span>
+                            <p class="stop-title">¡Comienza la fiesta!</p>
+                        </div>
+                    </div>
+                </div>
+
                 <a href="https://www.google.es/maps/place/Ermita+Madre+de+Dios+del+Campo/@38.0227279,-3.3579244,660m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd6ef3f3c7c27229:0xeaba9b0ac33fc78f!8m2!3d38.0227279!4d-3.3553495!16s%2Fg%2F11dztjwb29?hl=es&entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">Ver Ubicación en Google Maps</a>
             </div>
         </section>
@@ -518,6 +645,11 @@
             </div>
         </section>
 
+        <!-- SEGUNDA FOTO DE NOVIOS (novios1.png) -->
+        <div class="couple-photo-wrap">
+            <img src="novios1.png" alt="Luna y Jose juntos">
+        </div>
+
         <!-- SECCIÓN 3: PREBODA -->
         <section id="preboda">
             <h2 class="section-title">Preboda</h2>
@@ -529,44 +661,12 @@
             </div>
         </section>
 
-        <!-- SEGUNDA FOTO DE NOVIOS (novios1.png) -->
-        <div class="couple-photo-wrap">
-            <img src="novios1.png" alt="Luna y Jose juntos">
-        </div>
-
-        <!-- SECCIÓN 4: NUESTRA HISTORIA -->
-        <section id="nuestra-historia">
-            <h2 class="section-title">Nuestra Historia en Destinos</h2>
-            <div class="cities-grid">
-                <div class="city-box">
-                    <img src="ubeda.png" alt="Úbeda - Sacra Capilla del Salvador">
-                    <h4>Úbeda</h4>
-                    <p>Donde cruzamos nuestros caminos por primera vez un mágico 31 de diciembre de 2017 frente a la Capilla del Salvador.</p>
-                </div>
-                <div class="city-box">
-                    <img src="barcelona.png" alt="Barcelona - Sagrada Familia">
-                    <h4>Barcelona</h4>
-                    <p>Siete años compartiendo vida, proyectos y nuestro hogar en la ciudad condal.</p>
-                </div>
-                <div class="city-box">
-                    <img src="uluru.png" alt="Australia Uluru">
-                    <h4>Australia (Uluru) 🌅</h4>
-                    <p>Un año de aventura al otro lado del mundo y la pedida de matrimonio en el Monte Uluru al atardecer.</p>
-                </div>
-                <div class="city-box">
-                    <img src="jaen.png" alt="Jaén - Mar de Olivos">
-                    <h4>Jaén</h4>
-                    <p>Nuestras raíces y el calor de nuestra tierra, rodeados por el eterno mar de olivos.</p>
-                </div>
-            </div>
-        </section>
-
         <!-- TERCERA FOTO DE NOVIOS (novios3.png) -->
         <div class="couple-photo-wrap">
             <img src="novios3.png" alt="Luna y Jose - Nuestra aventura">
         </div>
 
-        <!-- SECCIÓN 5: LUGARES DE INTERÉS EN LA WEB -->
+        <!-- SECCIÓN 4: LUGARES DE INTERÉS EN LA WEB -->
         <section id="interes">
             <h2 class="section-title">Lugares de Interés</h2>
             <p style="text-align: center; margin-bottom: 30px; color: #666;">Os dejamos algunas recomendaciones para que disfrutéis al máximo de vuestra estancia en Úbeda y sus alrededores:</p>
