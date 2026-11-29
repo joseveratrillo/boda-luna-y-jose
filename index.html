@@ -388,6 +388,7 @@
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 24px;
             margin-bottom: 60px;
+            align-items: start;
         }
 
         .interest-card {
@@ -412,14 +413,17 @@
         .interest-card p {
             font-size: 0.88rem;
             color: #666;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
+            min-height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .place-links {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-top: auto;
         }
 
         .place-links .btn {
@@ -452,6 +456,9 @@
             .couple-photo-wrap {
                 max-width: 100%;
                 padding: 8px;
+            }
+            .interest-card p {
+                min-height: auto;
             }
             .map-stop,
             .map-stop:nth-child(1),
@@ -644,7 +651,7 @@
                 <!-- ALOJAMIENTOS -->
                 <div class="interest-card">
                     <h4>🏡 Alojamientos</h4>
-                    <p>Opciones seleccionadas para vuestro descanso durante el fin de semana de la boda.</p>
+                    <p>Os dejamos unas recomendaciones de apartamentos y hoteles. Úbeda es pequeño, cualquier sitio es bueno, pero mejor por el casco histórico</p>
                     <div class="place-links">
                         <a href="https://www.airbnb.es/rooms/3781021?check_in=2027-05-07&check_out=2027-05-09&search_mode=regular_search&source_impression_id=p3_3dc8e969-b13b-400f-8876-87d69135b2bf_7aa3519d-9b78-42af-9a2b-005dec4fdcab_0_3781021_0&previous_page_section_name=1000&federated_search_id=3dc8e969-b13b-400f-8876-87d69135b2bf" target="_blank" class="btn">Apartamento Airbnb</a>
                         <a href="https://www.booking.com/hotel/es/apartamentos-turisticos-torres-de-santiago-ubeda1.es.html?aid=318615&label=New_Spanish_ES_ES_21463012105-LPwjRe8TaU%2Ats8W_n17MsAS821375203431%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg&sid=16ee15cfd8c4027056bb5dd2c4027278&dest_id=-405326&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1795985542&srpvid=0ae6932d39618826369629122b3aaf60&type=total&ucfs=1&" target="_blank" class="btn">Torres de Santiago</a>
@@ -657,7 +664,7 @@
                 <!-- BARES Y RESTAURANTES -->
                 <div class="interest-card">
                     <h4>🍷 Bares y Restaurantes</h4>
-                    <p>Para disfrutar de la gastronomía jiennense y las mejores tapas de la zona.</p>
+                    <p>Estos son algunos de nuestros bares favoritos. Buen tapeo, y comida típica de Úbeda</p>
                     <div class="place-links">
                         <a href="https://www.google.es/maps/place/Restaurante+Asador+Al+Andalus/@38.0089673,-3.3766518,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgICKzOukSA!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAABkmLfVCQwdGni-RwmvskygHtfwJqeJR-KKuWexDi-O3_AgTeOfhW5tv1apsbZgKT2diMkhMP-IPnsnYrvOQcrigMQHR88w0zPpfDGDt04mZ6-mnbiCVtwhd3nRxZNvMTDGsyBgmpws%3Dw129-h86-k-no!7i4928!8i3264!4m7!3m6!1s0xd6ef47c2e0112f5:0x149f717aaf108b5c!8m2!3d38.0089673!4d-3.3766518!10e5!16s%2Fg%2F1v2jf7ss?hl=es&entry=ttu&g_ep=EgoyMDI2MTAxOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">Asador Al Andalus</a>
                         <a href="https://www.google.es/maps/place/Restaurante+La+Imprenta/@38.0108378,-3.373655,660m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd6ef479a1a09a55:0x48f5e4b93368c2a6!8m2!3d38.0108378!4d-3.3710801!16s%2Fg%2F1tfg908g?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn">La Imprenta</a>
