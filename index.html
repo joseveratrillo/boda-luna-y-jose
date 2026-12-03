@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luna & Jose | Nuestra Boda</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
             --olive-dark: #3b483c;
@@ -28,11 +28,59 @@
             margin: 0;
             padding: 0;
             line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
         }
 
-        h1, h2, h3, h4 {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
+        /* Tipografía para títulos: The Seasons con respaldo editorial */
+        h2, h3, h4 {
+            font-family: 'The Seasons', 'Playfair Display', 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        /* --- ILUSTRACIONES LATERALES PINTADAS A MANO EN TONOS PASTEL --- */
+        .side-doodles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .doodle {
+            position: absolute;
+            opacity: 0.55;
+            filter: drop-shadow(0 2px 4px rgba(85, 107, 47, 0.05));
+        }
+
+        .doodle-plane-left {
+            top: 22%;
+            left: 2.5%;
+            width: 115px;
+            transform: rotate(-8deg);
+        }
+
+        .doodle-suitcase-left {
+            bottom: 14%;
+            left: 2.8%;
+            width: 110px;
+            transform: rotate(5deg);
+        }
+
+        .doodle-balloon-right {
+            top: 26%;
+            right: 2.8%;
+            width: 105px;
+            transform: rotate(6deg);
+        }
+
+        .doodle-compass-right {
+            bottom: 15%;
+            right: 2.5%;
+            width: 105px;
+            transform: rotate(-7deg);
         }
 
         /* --- BARRA DE NAVEGACIÓN Y MENÚ HAMBURGUESA --- */
@@ -58,12 +106,13 @@
         }
 
         .nav-logo {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.6rem;
-            font-weight: 600;
+            font-family: 'Amoresa', 'Alex Brush', cursive;
+            font-size: 2rem;
+            font-weight: 400;
             color: var(--olive-dark);
             text-decoration: none;
             letter-spacing: 1px;
+            line-height: 1;
         }
 
         .menu-toggle {
@@ -155,11 +204,17 @@
             visibility: visible;
         }
 
-        /* --- PORTADA / HEADER --- */
+        /* --- PORTADA / HEADER (FONDO: fondo.png) --- */
         header {
+            position: relative;
+            z-index: 2;
             height: 85vh;
-            background: linear-gradient(rgba(46, 53, 47, 0.45), rgba(46, 53, 47, 0.45)), 
-                        url('olivos.png') no-repeat center center/cover;
+            background-color: #495749;
+            background-image: linear-gradient(rgba(46, 53, 47, 0.40), rgba(46, 53, 47, 0.40)), 
+                              url('fondo.png'), url('fondo.jpg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -171,16 +226,18 @@
         }
 
         header h1 {
-            font-size: 4.2rem;
+            font-family: 'Amoresa', 'Alex Brush', cursive;
+            font-size: 5.4rem;
             margin: 0;
-            letter-spacing: 4px;
+            letter-spacing: 2px;
             font-weight: 400;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            line-height: 1.1;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.32);
         }
 
         header .olive-icon {
             font-size: 1.8rem;
-            margin: 15px 0;
+            margin: 12px 0;
             color: #d8e2dc;
         }
 
@@ -213,7 +270,7 @@
 
         .countdown-number {
             display: block;
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'The Seasons', 'Playfair Display', 'Cormorant Garamond', serif;
             font-size: 2rem;
             font-weight: 600;
             line-height: 1.1;
@@ -231,6 +288,8 @@
 
         /* --- SECCIONES Y CONTENEDORES --- */
         .container {
+            position: relative;
+            z-index: 2;
             max-width: 900px;
             margin: 0 auto;
             padding: 70px 20px;
@@ -255,7 +314,7 @@
         .intro {
             text-align: center;
             font-size: 1.75rem;
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'The Seasons', 'Playfair Display', 'Cormorant Garamond', serif;
             font-style: italic;
             color: var(--olive-dark);
             margin-bottom: 50px;
@@ -412,6 +471,8 @@
         }
 
         footer {
+            position: relative;
+            z-index: 2;
             text-align: center;
             padding: 50px 20px;
             background-color: var(--olive-dark);
@@ -424,9 +485,16 @@
             margin: 5px 0;
         }
 
+        /* En pantallas medianas/móviles ocultamos los dibujos laterales para no pisar el texto */
+        @media (max-width: 1180px) {
+            .side-doodles {
+                display: none;
+            }
+        }
+
         @media (max-width: 768px) {
             header h1 {
-                font-size: 3.2rem;
+                font-size: 4rem;
             }
             .section-title {
                 font-size: 2.2rem;
@@ -455,6 +523,59 @@
 </head>
 <body>
 
+    <!-- DIBUJOS LATERALES MINIMALISTAS PINTADOS A MANO (TONOS PASTEL) -->
+    <div class="side-doodles" aria-hidden="true">
+        <!-- Avión de papel pastel (izquierda arriba) -->
+        <svg class="doodle doodle-plane-left" viewBox="0 0 140 120" fill="none">
+            <!-- Aguada pastel azul cielo suave -->
+            <path d="M22 48 L114 20 L66 76 Z" fill="#dce7ec" opacity="0.85" />
+            <path d="M66 76 L114 20 L94 84 Z" fill="#e8dfd3" opacity="0.85" />
+            <!-- Trazo tipo pincel -->
+            <path d="M20 48 C52 38, 84 28, 115 19 C104 42, 98 63, 93 85 C82 78, 74 73, 66 76 L58 92 L54 71 Z" stroke="#9ab0b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M54 71 L114 20" stroke="#9ab0b8" stroke-width="1.9" stroke-linecap="round" />
+            <!-- Estela punteada a mano -->
+            <path d="M12 72 C24 85, 36 88, 46 82" stroke="#b5c4b1" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6" />
+        </svg>
+
+        <!-- Maleta vintage pastel (izquierda abajo) -->
+        <svg class="doodle doodle-suitcase-left" viewBox="0 0 140 130" fill="none">
+            <!-- Aguada pastel arena / melocotón muy suave -->
+            <rect x="24" y="42" width="90" height="62" rx="12" fill="#f0e2d2" opacity="0.85" />
+            <!-- Correas en verde salvia pastel -->
+            <rect x="44" y="42" width="8" height="62" rx="3" fill="#cfd9cb" />
+            <rect x="86" y="42" width="8" height="62" rx="3" fill="#cfd9cb" />
+            <!-- Contorno pincel -->
+            <path d="M34 42 L104 42 C111 42, 114 46, 114 53 L114 93 C114 100, 110 104, 103 104 L35 104 C28 104, 24 100, 24 93 L24 53 C24 46, 28 42, 34 42 Z" stroke="#b8a38c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Asa -->
+            <path d="M55 42 L55 31 C55 27, 83 27, 83 31 L83 42" stroke="#b8a38c" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Etiqueta viajera -->
+            <path d="M94 52 L105 63 L98 70 L88 59 Z" fill="#dce7ec" stroke="#9ab0b8" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+
+        <!-- Globo aerostático pastel (derecha arriba) -->
+        <svg class="doodle doodle-balloon-right" viewBox="0 0 130 150" fill="none">
+            <!-- Aguada pastel verde salvia y crema -->
+            <path d="M65 14 C94 14, 108 36, 106 60 C104 82, 84 96, 77 108 L53 108 C46 96, 26 82, 24 60 C22 36, 36 14, 65 14 Z" fill="#dde6d8" opacity="0.85" />
+            <path d="M65 14 C79 14, 86 38, 84 62 C82 82, 74 96, 70 108 L60 108 C56 96, 48 82, 46 62 C44 38, 51 14, 65 14 Z" fill="#f3e6d8" opacity="0.85" />
+            <!-- Trazo pincel -->
+            <path d="M65 14 C94 14, 108 36, 106 60 C104 82, 84 96, 77 108 L53 108 C46 96, 26 82, 24 60 C22 36, 36 14, 65 14 Z" stroke="#9eb098" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M56 108 L58 118 M74 108 L72 118" stroke="#b8a38c" stroke-width="2" stroke-linecap="round" />
+            <!-- Cesta -->
+            <rect x="54" y="118" width="22" height="16" rx="4" fill="#ead8c5" stroke="#b8a38c" stroke-width="2.2" />
+        </svg>
+
+        <!-- Brújula minimalista pastel (derecha abajo) -->
+        <svg class="doodle doodle-compass-right" viewBox="0 0 130 130" fill="none">
+            <circle cx="65" cy="65" r="42" fill="#e6ece8" opacity="0.8" />
+            <circle cx="65" cy="65" r="42" stroke="#9eb098" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="180 8 70 6" />
+            <circle cx="65" cy="65" r="33" stroke="#c4b5a2" stroke-width="1.5" stroke-dasharray="4 6" />
+            <!-- Aguja -->
+            <path d="M65 34 L73 65 L65 96 L57 65 Z" fill="#f2dfd3" stroke="#b89f8d" stroke-width="2" stroke-linejoin="round" />
+            <path d="M65 34 L73 65 L57 65 Z" fill="#dce7ec" />
+            <circle cx="65" cy="65" r="4" fill="#faf9f6" stroke="#9eb098" stroke-width="2" />
+        </svg>
+    </div>
+
     <!-- MENÚ NAVEGACIÓN -->
     <nav>
         <div class="nav-container">
@@ -475,7 +596,7 @@
     </nav>
     <div class="nav-overlay" id="navOverlay"></div>
 
-    <!-- PORTADA (FONDO: olivos.png) -->
+    <!-- PORTADA (FONDO: fondo.png) -->
     <header id="inicio">
         <h1>Luna & Jose</h1>
         <div class="olive-icon">🌿 🌿 🌿</div>
